@@ -298,6 +298,76 @@ def cmd_send(args):
     print(f"sent {len(rows)} rows")
 
 
+def send_live(c, payload):
+    """Post cumulative totals to the live tracker RPC."""
+    req = urllib.request.Request(
+        c["url"] + "/rest/v1/rpc/submit_live",
+        json.dumps(payload).encode(),
+        {"apikey": c["key"], "Authorization": "Bearer " + c["key"], "Content-Type": "application/json"})
+    urllib.request.urlopen(req, timeout=30).read()
+
+
+def live_payload(c, rows):
+    totals = dict(input=0, cache_read=0, output=0, messages=0)
+    models = defaultdict(int)
+    for r in rows:
+        totals["input"] += r.get("input", 0)
+        totals["cache_read"] += r.get("cache_read", 0)
+        totals["output"] += r.get("output", 0)
+        totals["messages"] += r.get("messages", 0)
+        models[r.get("model") or "unknown"] += r.get("input", 0) + r.get("cache_read", 0) + r.get("output", 0)
+    top = max(models, key=models.get) if models else "unknown"
+    return {
+        "p_installation": c["install_id"],
+        "p_display_name": c["username"],
+        "p_input": totals["input"],
+        "p_cache_read": totals["cache_read"],
+        "p_output": totals["output"],
+        "p_messages": totals["messages"],
+        "p_model": top,
+        "p_day": max(r["day"] for r in rows),
+    }
+
+
+def cmd_bridge(args):
+    c = ensure_install(load())
+    if not valid_username(c.get("username")):
+        sys.exit("a username is required first: python3 tokenpulse.py setup --username NAME")
+    save(c)
+    interval = max(1.0, args.interval)
+    last_rows = None
+    print(f"Bridge live for {c['username']} every {interval:g}s. Press Ctrl+C to stop.", flush=True)
+    try:
+        while True:
+            try:
+                rows = build(c)
+                if not rows:
+                    print(NO_USAGE, flush=True)
+                else:
+                    snapshot = json.dumps(rows, sort_keys=True)
+                    if snapshot != last_rows:
+                        send_rows(c, rows)
+                        last_rows = snapshot
+                        print(f"sent {len(rows)} rows", flush=True)
+                    payload = live_payload(c, rows)
+                    send_live(c, payload)
+                    total = payload["p_input"] + payload["p_cache_read"] + payload["p_output"]
+                    stamp = datetime.now().strftime("%H:%M:%S")
+                    print(f"{stamp} live · {total:,} tokens · {payload['p_model']}", flush=True)
+            except urllib.error.HTTPError as e:
+                print(f"bridge warning: HTTP {e.code} (has supabase/live.sql been applied?)",
+                      file=sys.stderr, flush=True)
+            except urllib.error.URLError as e:
+                print(f"bridge warning: {e.reason}", file=sys.stderr, flush=True)
+            except Exception as e:
+                print(f"bridge warning: {e}", file=sys.stderr, flush=True)
+            if args.once:
+                break
+            time.sleep(interval)
+    except KeyboardInterrupt:
+        print("\nBridge stopped.", flush=True)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd")
@@ -319,6 +389,10 @@ def main():
     choice = x.add_mutually_exclusive_group(required=True)
     choice.add_argument("--join", action="store_true", help="publish your username and installation token totals")
     choice.add_argument("--leave", dest="join", action="store_false", help="remove this installation from rankings")
+    x = s.add_parser("bridge", help="keep sending selected usage and live totals for the live tracker")
+    x.set_defaults(f=cmd_bridge)
+    x.add_argument("--interval", type=float, default=10, help="seconds between updates (default 10)")
+    x.add_argument("--once", action="store_true", help="send one update and exit")
     x = s.add_parser("stats", help="cumulative community totals"); x.set_defaults(f=cmd_stats)
     x.add_argument("-n", type=int, default=10)
     a = p.parse_args()

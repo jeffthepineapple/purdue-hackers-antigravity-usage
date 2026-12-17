@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf7ec">
+  <meta name="description" content="A hidden concept for the next Purdue Hackers homepage: a live Hack Night board for token usage and commit updoots.">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
+  <title>Purdue Hackers AGY usage · Hack Night token tracker</title>
+  <meta property="og:title" content="Purdue Hackers AGY usage">
+  <meta property="og:description" content="A live Hack Night board for token usage and commit updoots.">
+  <meta property="og:image" content="https://www.purduehackers.com/glider.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="https://www.purduehackers.com/glider.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=31">
+  <script>try{var t=localStorage.getItem("ph-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}</script>
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+  <script type="module" src="mock-live.js?v=3"></script>
+</head>
+<body class="bg-background text-foreground">
+
+  <header class="nav">
+    <div class="wrap nav__bar">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <a class="nav__logo" href="#top" aria-label="Purdue Hackers home">
+        <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="2" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
+        <span>Purdue Hackers</span>
+      </a>
+      <div class="nav__actions">
+        <span class="nav__tag">Hidden mock</span>
+        <a class="btn btn--secondary btn--nav" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="top" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text">
+          <div class="hero-copy">
+            <p class="eyebrow enter" style="--i: 0">Hack Night · Purdue Hackers</p>
+            <h1 id="hero-h" class="ph-headline enter" style="--i: 1">Purdue Hackers AGY usage<span class="accent">.</span></h1>
+            <p class="hero__lead enter" style="--i: 2">A live board for Hack Night. Token counts update every 5 seconds, and every commit adds one updoot.</p>
+            <div class="btn-row enter" style="--i: 3">
+              <a class="btn btn--primary" href="#commits">See commit updoots</a>
+              <a class="btn btn--secondary" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">Open the GitHub repo</a>
+            </div>
+          </div>
+
+          <div id="live" class="live-board frame" data-ui="live-tracker" aria-live="polite" aria-label="Live Hack Night token usage">
+            <div class="live-board__head">
+              <span class="live-board__title"><span class="live-dot" aria-hidden="true"></span> Live tracker <span class="muted">Last 15 minutes</span></span>
+              <span class="live-badge">Live</span>
+            </div>
+            <div class="live-stats">
+              <div class="live-stat">
+                <span>Active bridges</span>
+                <strong id="mock-active">7</strong>
+                <small>Connected now</small>
+              </div>
+              <div class="live-stat">
+                <span>Tokens in window</span>
+                <strong id="mock-recent">1.5M</strong>
+                <small>New tokens sent live</small>
+              </div>
+              <div class="live-stat">
+                <span>Tokens per minute</span>
+                <strong id="mock-rate">101K</strong>
+                <small>Average over the window</small>
+              </div>
+              <div class="live-stat">
+                <span>Messages</span>
+                <strong id="mock-messages">1,284</strong>
+                <small>Messages in window</small>
+              </div>
+            </div>
+            <div class="live-lower">
+              <div class="live-users-col">
+                <div class="live-subhead"><span>Live users</span><span class="muted">Window · total</span></div>
+                <div id="mock-users" class="live-users"></div>
+              </div>
+              <div class="live-feed-col">
+                <div class="live-subhead"><span>Event feed</span><span id="mock-updated" class="muted">Just now</span></div>
+                <div id="mock-feed" class="live-feed"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commits" style="--h: 1" aria-labelledby="commits-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="commits-h" class="ph-headline">Commit history<span class="accent">.</span></h2>
+          <p>Not a leaderboard. Every commit is one small updoot, shown as a contribution graph. Hover a day to crosshair it.</p>
+        </div>
+
+        <div class="commit-board frame" data-ui="commit-updooots">
+          <div class="commit-board__head">
+            <div>
+              <div class="commit-kicker">One updoot per commit · last 12 months</div>
+              <strong id="mock-contrib-total" class="commit-total">0 updoots in the last year</strong>
+            </div>
+            <div class="commit-years" aria-hidden="true">
+              <span class="is-on">2026</span>
+              <span>2025</span>
+              <span>2024</span>
+            </div>
+          </div>
+
+          <div id="mock-contrib-wrap" class="contrib-wrap">
+            <div class="contrib-layout">
+              <div class="contrib-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div>
+              <div class="contrib-main">
+                <div id="mock-contrib-months" class="contrib-months" aria-hidden="true"></div>
+                <div id="mock-contrib" class="contrib" role="img" aria-label="Commit activity over the last 12 months"></div>
+              </div>
+            </div>
+            <div id="mock-contrib-tip" class="contrib-tip" hidden></div>
+          </div>
+
+          <div class="commit-legend">
+            <span class="legend-today"><span class="legend-dot" aria-hidden="true"></span><span id="mock-doots" class="muted">0 updoots today</span><span id="mock-doot-pop" class="doot-pop" aria-hidden="true"></span></span>
+            <span class="legend-scale">Less
+              <span class="contrib-swatch" data-level="0"></span><span class="contrib-swatch" data-level="1"></span><span class="contrib-swatch" data-level="2"></span><span class="contrib-swatch" data-level="3"></span><span class="contrib-swatch" data-level="4"></span>
+            More</span>
+          </div>
+
+          <div class="commit-activity">
+            <div class="activity-list">
+              <div class="commit-kicker">Activity overview</div>
+              <ul>
+                <li><span>Commits</span><b>94% · 1 updoot each</b></li>
+                <li><span>Code review</span><b>4%</b></li>
+                <li><span>Pull requests</span><b>1%</b></li>
+                <li><span>Issues</span><b>1%</b></li>
+              </ul>
+            </div>
+            <div class="activity-radar">
+              <div class="commit-kicker">Updoot mix</div>
+              <div class="contrib-radar" role="img" aria-label="Activity mix: 94% commits, 4% code review, 1% pull requests, 1% issues">
+                <span class="contrib-axis contrib-axis--h" aria-hidden="true"></span>
+                <span class="contrib-axis contrib-axis--v" aria-hidden="true"></span>
+                <span class="contrib-radar-dot is-main" style="--x:-0.94;--y:0" aria-hidden="true"></span>
+                <span class="contrib-radar-dot" style="--x:0.06;--y:0" aria-hidden="true"></span>
+                <span class="contrib-radar-dot" style="--x:0;--y:-0.08" aria-hidden="true"></span>
+                <span class="contrib-radar-dot" style="--x:0;--y:0.08" aria-hidden="true"></span>
+                <span class="contrib-radar-label contrib-radar-label--left">94%<b>Commits</b></span>
+                <span class="contrib-radar-label contrib-radar-label--right">1%<b>Issues</b></span>
+                <span class="contrib-radar-label contrib-radar-label--top">4%<b>Code review</b></span>
+                <span class="contrib-radar-label contrib-radar-label--bottom">1%<b>Pull requests</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="commit-board__foot">
+            <span id="mock-doot-latest">Latest updoot: ada pushed a commit · +1 updoot</span>
+            <a class="btn btn--secondary btn--small" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">Open the GitHub repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer closing" id="open" data-moment="word-highlight" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta">
+        <div class="section-head">
+          <h2 id="close-h" class="ph-headline">Put it on the board<span class="accent">.</span></h2>
+          <p class="t-lead mo-wh__text">Open the repo, run the bridge, and watch Hack Night update <strong>live</strong> on the big screens.</p>
+        </div>
+        <div class="close-steps">
+          <div class="close-step"><span>01</span><b>Run the bridge</b><small>It shares the usage you already picked and posts a heartbeat every 10 seconds.</small></div>
+          <div class="close-step"><span>02</span><b>Push a commit</b><small>Every push is one updoot on the contribution graph. No leaderboard, no ranking.</small></div>
+          <div class="close-step"><span>03</span><b>Watch the board</b><small>Token counts and updoots refresh every few seconds on the Hack Night screens.</small></div>
+        </div>
+        <a class="close-slab" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">
+          <span>Open the GitHub repo</span>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><polygon points="23 12 23 13 22 13 22 14 21 14 21 15 20 15 20 16 19 16 19 17 18 17 18 18 17 18 17 19 16 19 16 20 15 20 15 21 14 21 14 22 13 22 13 23 11 23 11 22 10 22 10 21 9 21 9 20 8 20 8 19 7 19 7 18 6 18 6 17 5 17 5 16 4 16 4 15 3 15 3 14 2 14 2 13 1 13 1 12 2 12 2 11 3 11 3 12 4 12 4 13 5 13 5 14 6 14 6 15 7 15 7 16 8 16 8 17 9 17 9 18 10 18 10 19 11 19 11 1 13 1 13 19 14 19 14 18 15 18 15 17 16 17 16 16 17 16 17 15 18 15 18 14 19 14 19 13 20 13 20 12 21 12 21 11 22 11 22 12 23 12"/></svg>
+        </a>
+      </div>
+      <div class="closing__foot">
+        <div class="closing__brand"><span class="ph-headline">Purdue Hackers</span></div>
+        <nav class="closing__links" aria-label="Footer">
+          <a href="#top">Top</a>
+          <a href="#commits">Commits</a>
+          <a href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+        </nav>
+        <span class="closing__note">Homepage concept mock</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/moments/moments.js"></script>
+</body>
+</html>

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf7ec">
-  <meta name="description" content="Live community Antigravity token usage collected by Purdue Hackers.">
+  <meta name="description" content="Community Antigravity token usage collected by Purdue Hackers.">
   <meta property="og:title" content="AGY usage | Purdue Hackers">
-  <meta property="og:description" content="Live community token usage collected by Purdue Hackers.">
+  <meta property="og:description" content="Community token usage collected by Purdue Hackers.">
   <meta property="og:type" content="website">
   <title>AGY usage | Purdue Hackers</title>
   <link rel="icon" href="https://www.purduehackers.com/glider.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=32">
   <script>try{var t=localStorage.getItem("ph-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}</script>
-  <script type="module" src="app.js?v=23"></script>
+  <script type="module" src="app.js?v=30"></script>
 </head>
 <body class="bg-background text-foreground">
   <div class="page-bg" aria-hidden="true"><div class="page-bg__grid"></div><div class="page-bg__pixels"></div></div>
@@ -87,7 +87,7 @@
       <div class="relative z-10 mx-auto flex w-full max-w-[1280px] flex-col gap-6 px-6 py-12 md:px-8 md:py-12">
         <div class="parallax-layer flex flex-col gap-6" style="--depth: 14px">
           <h1 class="ph-headline enter text-[clamp(3.5rem,9vw,7rem)]" style="--i: 0">AGY usage<span class="text-ph-purple dark:text-ph-yellow">.</span></h1>
-          <p class="enter max-w-[540px] text-lg leading-[1.5] md:text-xl" style="--i: 1">Live Antigravity token usage from across the Purdue Hackers community.</p>
+          <p class="enter max-w-[540px] text-lg leading-[1.5] md:text-xl" style="--i: 1">Antigravity token usage from across the Purdue Hackers community.</p>
           <p class="max-w-[540px]">Use Codex, Claude Code, OMP, or Pi? See <a class="ph-link" href="https://jeffthepineapple.github.io/purdue-hackers-usage/">Purdue Hackers Usage</a>. AGY totals stay on this page.</p>
           <div class="hero-actions enter flex flex-wrap items-center gap-3" style="--i: 2">
             <a class="ph-dither-btn" href="#contribute" style="--cols: 10">
@@ -165,45 +165,6 @@
       </div>
     </section>
 
-    <section id="models" class="relative isolate overflow-clip border-b border-border" data-parallax>
-      <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" class="parallax-layer pointer-events-none absolute top-24 right-8 -z-10 hidden w-28 select-none text-foreground opacity-[0.07] md:block" style="--depth: 40px" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="2" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
-      <div class="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-16 md:px-8 md:py-24">
-        <div class="parallax-layer mb-10 flex flex-wrap items-end justify-between gap-6" style="--depth: -16px">
-          <div>
-            <h2 class="ph-headline text-4xl sm:text-5xl md:text-6xl">Usage by model<span class="text-ph-purple dark:text-ph-yellow">.</span></h2>
-            <p class="mt-4 max-w-[540px] text-base leading-[1.5]">Every shared token, grouped by model. Each card shows its share, estimated cost, and token mix.</p>
-          </div>
-        </div>
-
-        <div class="model-table parallax-layer" style="--depth: 14px" aria-live="polite">
-          <div id="model-list">
-            <div class="loading-state empty" role="status">
-              <span class="loading-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="loading-label">Loading model usage<span class="loading-dots" aria-hidden="true"><b>.</b><b>.</b><b>.</b></span></span>
-              <span class="loading-track" aria-hidden="true"><i></i></span>
-            </div>
-            <div class="loading-cards" aria-hidden="true">
-              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
-              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
-              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
-              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
-            </div>
-          </div>
-        </div>
-
-        <p class="mt-6 max-w-[80ch] text-sm leading-[1.5]">The feed lists up to 30 models. Est. cost prices input, cache-read, and output tokens at standard paid API rates (checked December 15, 2026). Models with no rate mapping stay unpriced and drop out of the estimate.</p>
-
-        <details class="mt-6 border-t border-border">
-          <summary class="cursor-pointer py-3 font-mono text-xs font-semibold tracking-wide uppercase">How we estimate cost</summary>
-          <div class="flex flex-col gap-3 pb-4 text-[15px] leading-[1.6]">
-            <p class="max-w-[80ch]">Cost = (input × input rate + cache reads × cache rate + output × output rate) ÷ 1,000,000. Rates come from a December 15, 2026 snapshot and are estimates only. Cache writes, storage, tools, discounts, fast-mode fees, and unrecorded tokens are not counted.</p>
-            <p class="max-w-[80ch]">* Unknown assumes Opus 5.5. Flash-worker assumes Gemini 4 Hydrogen, and pro-orchestrator assumes Gemini 4 Carbon. Haiku 5.5 uses the over-100k prompt rate. Reasoning variants use their base model's standard rate.</p>
-            <p><a class="ph-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic rates</a> · <a class="ph-link" href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Google rates</a></p>
-          </div>
-        </details>
-      </div>
-    </section>
-
     <section id="leaderboard" class="relative isolate overflow-clip border-b border-border" data-parallax>
       <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" class="parallax-layer pointer-events-none absolute top-24 right-8 -z-10 hidden w-24 select-none text-foreground opacity-[0.07] md:block" style="--depth: 36px" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="2" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
       <div class="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-16 md:px-8 md:py-24">
@@ -246,6 +207,91 @@ python3 tokenpulse.py leaderboard --join</code></pre>
             <p>To remove this installation from the rankings:</p>
             <pre class="border border-border bg-muted p-4 font-mono text-xs leading-[1.6] whitespace-pre-wrap break-words"><code>python3 tokenpulse.py leaderboard --leave</code></pre>
             <p class="max-w-[80ch]">Join or leave on each computer separately. Opted-in computers with the same username add up. Anyone can pick any name, so names are not verified.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="models" class="relative isolate overflow-clip border-b border-border" data-parallax>
+      <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" class="parallax-layer pointer-events-none absolute top-24 right-8 -z-10 hidden w-28 select-none text-foreground opacity-[0.07] md:block" style="--depth: 40px" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="2" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-16 md:px-8 md:py-24">
+        <div class="parallax-layer mb-10 flex flex-wrap items-end justify-between gap-6" style="--depth: -16px">
+          <div>
+            <h2 class="ph-headline text-4xl sm:text-5xl md:text-6xl">Usage by model<span class="text-ph-purple dark:text-ph-yellow">.</span></h2>
+            <p class="mt-4 max-w-[540px] text-base leading-[1.5]">Every shared token, grouped by model. Each card shows its share, estimated cost, and token mix.</p>
+          </div>
+        </div>
+
+        <div class="model-table parallax-layer" style="--depth: 14px" aria-live="polite">
+          <div id="model-list">
+            <div class="loading-state empty" role="status">
+              <span class="loading-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="loading-label">Loading model usage<span class="loading-dots" aria-hidden="true"><b>.</b><b>.</b><b>.</b></span></span>
+              <span class="loading-track" aria-hidden="true"><i></i></span>
+            </div>
+            <div class="loading-cards" aria-hidden="true">
+              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
+              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
+              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
+              <div class="loading-card"><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span><span class="ph-skeleton"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-6 max-w-[80ch] text-sm leading-[1.5]">The feed lists up to 30 models. Est. cost prices input, cache-read, and output tokens at standard paid API rates (checked December 15, 2026). Models with no rate mapping stay unpriced and drop out of the estimate.</p>
+
+        <details class="mt-6 border-t border-border">
+          <summary class="cursor-pointer py-3 font-mono text-xs font-semibold tracking-wide uppercase">How we estimate cost</summary>
+          <div class="flex flex-col gap-3 pb-4 text-[15px] leading-[1.6]">
+            <p class="max-w-[80ch]">Cost = (input × input rate + cache reads × cache rate + output × output rate) ÷ 1,000,000. Rates come from a December 15, 2026 snapshot and are estimates only. Cache writes, storage, tools, discounts, fast-mode fees, and unrecorded tokens are not counted.</p>
+            <p class="max-w-[80ch]">* Unknown assumes Opus 5.5. Flash-worker assumes Gemini 4 Hydrogen, and pro-orchestrator assumes Gemini 4 Carbon. Haiku 5.5 uses the over-100k prompt rate. Reasoning variants use their base model's standard rate.</p>
+            <p><a class="ph-link" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic rates</a> · <a class="ph-link" href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Google rates</a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="footprint" class="relative isolate overflow-clip border-b border-border" data-parallax>
+      <div class="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-16 md:px-8 md:py-24">
+        <div class="parallax-layer mb-10" style="--depth: -16px">
+          <h2 class="ph-headline text-4xl sm:text-5xl md:text-6xl">The numbers<span class="text-ph-purple dark:text-ph-yellow">.</span></h2>
+          <p class="mt-4 max-w-[62ch] text-base leading-[1.5]">What all this usage would burn, drink and exhale if it ran on Google's Gemini numbers. A joke, with receipts. Nothing here was measured.</p>
+        </div>
+
+        <div class="fp-stats parallax-layer" style="--depth: 10px" aria-live="polite">
+          <div class="fp-stat">
+            <span class="fp-label">Electricity</span>
+            <strong id="fp-energy" class="fp-value">—</strong>
+            <span id="fp-energy-note" class="fp-note">Loading…</span>
+          </div>
+          <div class="fp-stat">
+            <span class="fp-label">Water drunk</span>
+            <strong id="fp-water" class="fp-value">—</strong>
+            <span id="fp-water-note" class="fp-note">Loading…</span>
+          </div>
+          <div class="fp-stat">
+            <span class="fp-label">CO₂ burned</span>
+            <strong id="fp-co2" class="fp-value">—</strong>
+            <span id="fp-co2-note" class="fp-note">Loading…</span>
+          </div>
+        </div>
+
+        <div class="fp-body parallax-layer" style="--depth: 14px">
+          <div class="fp-receipt" aria-label="Itemized footprint receipt">
+            <p class="fp-receipt-title">Itemized receipt</p>
+            <ol id="fp-receipt" class="fp-lines"></ol>
+          </div>
+          <div>
+            <p class="fp-subhead">Which is roughly</p>
+            <div id="fp-equiv" class="fp-equiv"></div>
+          </div>
+        </div>
+
+        <details class="mt-8 border-t border-border">
+          <summary class="cursor-pointer py-3 font-mono text-xs font-semibold tracking-wide uppercase">How the numbers are made up</summary>
+          <div class="flex flex-col gap-3 pb-4 text-[15px] leading-[1.6]">
+            <p class="max-w-[80ch]">Scaled from Google's median Gemini prompt: 0.24 Wh, 0.26 mL of water, 0.03 g CO₂e. Google doesn't say how many tokens that is, so we assume 1,100 (the true size could make this 0.4× to 2.2×). Output counts 6.25×, cache reads 0.1×. Carbon uses the 345 g/kWh grid average, so it reads higher than Google's own claim. Training and your device aren't counted, and real Antigravity serving could differ by multiples.</p>
+            <p><a class="ph-link" href="https://arxiv.org/abs/2508.15734" target="_blank" rel="noopener noreferrer">Google's paper</a> · <a class="ph-link" href="https://crbonfree.com/blog/how-much-energy-does-gemini-use" target="_blank" rel="noopener noreferrer">Token back-solve</a></p>
           </div>
         </details>
       </div>

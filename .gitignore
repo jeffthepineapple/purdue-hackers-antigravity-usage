@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .env
 node_modules/
+
+# intro-video project (local only)
+intro-video/

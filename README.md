@@ -38,9 +38,23 @@ The leaderboard is opt-in and ranks the top 20 public usernames by input + cache
 
 Project owners must also apply `supabase/leaderboard.sql` after the base schema. No existing installation is opted in by the migration. Keep your install UUID private; it authorizes changes to that installation's leaderboard preference.
 
+## Live tracker
+
+`supabase/live.sql` adds the live tracker tables and the `submit_live` / `public_live` RPCs. Apply it after `supabase/schema.sql`. The main dashboard has no Live section for now; the live tracker appears only on the hidden `mock.html` page.
+
+Run the bridge from the collector folder to send continuously:
+
+```
+python3 tokenpulse.py bridge
+```
+
+The bridge reads the same selected usage as `send`, sends rows again only when they change, and posts cumulative totals every 10 seconds (`--interval` changes it, `--once` sends one update). Stop it with Ctrl+C. Running the bridge makes your username, current model, recent usage and cumulative totals public through `public_live()`.
+
+`mock.html` is a hidden, unlinked concept mock of the next homepage. It uses fictional data in `mock-live.js` and sends no network requests.
+
 ## Guarantees
 - **Antigravity files are read-only**: Tokenpulse saves your selections in its local config. It does not read credentials or upload the windows.
-- **Public read is aggregate-only by default**: `public_stats()` exposes combined totals, by model and day. `public_leaderboard()` exposes only opted-in usernames and cumulative counts. Install IDs are never returned.
+- **Public read is aggregate-only by default**: `public_stats()` exposes combined totals, by model and day. `public_leaderboard()` exposes only opted-in usernames and cumulative counts. `public_live()` exposes only usernames and counts from bridges seen in the last window. Install IDs are never returned.
 - **No direct database access**: the public key can submit usage, change leaderboard preferences using the private install UUID, and read the aggregate RPCs. It cannot read the underlying tables, delete usage or lower counts; re-sends are idempotent and counters only grow.
 
 ## Limits

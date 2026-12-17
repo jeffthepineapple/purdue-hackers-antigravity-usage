@@ -1,4 +1,5 @@
 import { estimateCost, estimateSpend } from './pricing.mjs?v=4';
+import { estimateFootprint, G_CO2_PER_WH_MARKET, ML_WATER_PER_WH } from './footprint.mjs?v=1';
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 const wholeMoney = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const endpoint = 'https://rjkskjjkkqymkhzjcnbq.supabase.co/rest/v1/rpc/public_stats';
@@ -709,6 +710,91 @@ function renderActivity(days) {
   if (chartInView) revealChart();
 }
 
+// ---- Absurd footprint -------------------------------------------------------------------
+const sig = value => {
+  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+  return Number(value.toFixed(digits)).toLocaleString('en-US');
+};
+const scaled = (value, steps) => {
+  const [divisor, unit] = steps.find(([d]) => value >= d) || steps.at(-1);
+  return `${sig(value / divisor)} ${unit}`;
+};
+const energyText = wh => scaled(wh, [[1e9, 'GWh'], [1e6, 'MWh'], [1e3, 'kWh'], [1, 'Wh']]);
+const waterText = liters => liters >= 1e6 ? `${sig(liters / 1e6)} million L`
+  : liters >= 1 ? `${sig(liters)} L` : `${sig(liters * 1000)} mL`;
+const carbonText = grams => scaled(grams, [[1e9, 'kt'], [1e6, 't'], [1e3, 'kg'], [1, 'g']]);
+const countText = value => value >= 1000 ? compact.format(value) : sig(value);
+const timeParts = hours => hours < 1 ? [hours * 60, 'minutes']
+  : hours < 72 ? [hours, 'hours'] : hours < 24 * 365 ? [hours / 24, 'days'] : [hours / 8766, 'years'];
+
+function receiptLine(label, value, { strong = false, sub = false, hint = '' } = {}) {
+  const item = document.createElement('li');
+  item.className = `fp-line${strong ? ' is-total' : ''}${sub ? ' is-sub' : ''}`;
+  const name = document.createElement('span');
+  name.textContent = label;
+  const amount = document.createElement('b');
+  amount.textContent = value;
+  item.append(name, document.createElement('i'), amount);
+  if (hint) {
+    const small = document.createElement('small');
+    small.textContent = hint;
+    item.append(small);
+  }
+  return item;
+}
+
+function renderFootprint(totals) {
+  const fp = estimateFootprint(totals);
+  const eq = fp.equivalents;
+  animateValue(el('fp-energy'), fp.wh, energyText, 900);
+  animateValue(el('fp-water'), fp.liters, waterText, 900);
+  animateValue(el('fp-co2'), fp.grams, carbonText, 900);
+  el('fp-energy-note').textContent = `Plausibly ${energyText(fp.band.low)} to ${energyText(fp.band.high)}`;
+  el('fp-water-note').textContent = `${countText(eq.drops)} drops, give or take a drop`;
+  el('fp-co2-note').textContent = `${countText(eq.treeYears)} tree-years to take it back`;
+
+  const lines = fp.lines.map(line => receiptLine(
+    line.label, `${compact.format(line.tokens)} × ${line.weight} = ${compact.format(line.equivalents)}`));
+  lines.push(
+    receiptLine('Token-equivalents', compact.format(fp.tokenEquivalents), { strong: true }),
+    receiptLine('Energy per token-equivalent', `${(fp.whPerEquivalent * 1000).toFixed(3)} mWh`, { hint: '0.24 Wh ÷ 1,100 tokens' }),
+    receiptLine('Electricity', energyText(fp.wh), { strong: true }),
+    ...fp.parts.map(part => receiptLine(part.label, `${energyText(part.wh)} · ${Math.round(part.share * 100)}%`, { sub: true })),
+    receiptLine('Water drunk', waterText(fp.liters), { strong: true, hint: `${ML_WATER_PER_WH.toFixed(2)} mL per Wh` }),
+    receiptLine('CO₂ burned', carbonText(fp.grams), { strong: true, hint: '345 g per kWh, US grid' }),
+    receiptLine('If you trust Google’s offsets', carbonText(fp.gramsMarket), { sub: true, hint: `${(G_CO2_PER_WH_MARKET * 1000).toFixed(0)} g per kWh` }),
+    receiptLine('Tip', 'none', { hint: 'Google paid, nobody was billed' }),
+  );
+  el('fp-receipt').replaceChildren(...lines);
+
+  const pool = eq.poolShare >= 1 ? [sig(eq.poolShare), 'Olympic pools'] : [`${sig(eq.poolShare * 100)}%`, 'of an Olympic pool'];
+  const [tvValue, tvUnit] = timeParts(eq.tvHours);
+  const [gpuValue, gpuUnit] = timeParts(eq.h100Hours);
+  const cards = [
+    [sig(tvValue), `${tvUnit} of nonstop TV`, 'A 96 W set'],
+    [countText(eq.phoneCharges), 'phone charges', '15 Wh each'],
+    [countText(eq.kettleLiters), 'liters of water boiled', '20 °C to 100 °C'],
+    [countText(eq.iceCubes), 'ice cubes melted', '18 g each'],
+    [sig(gpuValue), `${gpuUnit} of one H100 flat out`, '700 W, no breaks'],
+    [countText(eq.flushes), 'toilet flushes', '6 L each'],
+    [pool[0], pool[1], '2.5 million L'],
+    [countText(eq.carMiles), 'miles in a gas car', '400 g CO₂ a mile'],
+    [countText(eq.balloons), 'party balloons of CO₂', '14 L each, 25 °C'],
+  ].map(([value, label, note]) => {
+    const card = document.createElement('div');
+    card.className = 'fp-card';
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    const text = document.createElement('span');
+    text.textContent = label;
+    const small = document.createElement('small');
+    small.textContent = note;
+    card.append(strong, text, small);
+    return card;
+  });
+  el('fp-equiv').replaceChildren(...cards);
+}
+
 function render(stats) {
   const totals = stats.totals;
   const total = tokenCount(totals.input) + tokenCount(totals.cache_read) + tokenCount(totals.output);
@@ -725,6 +811,7 @@ function render(stats) {
   animateValue(el('spend'), spend.value, money.format, 700);
   el('spend-coverage').textContent = `${compact.format(spend.unpricedTokens)} tokens left out: no price mapping, or outside the top 30 models.`;
   renderModels(stats.by_model || [], total);
+  renderFootprint(totals);
   renderActivity(stats.by_day || []);
 }
 
