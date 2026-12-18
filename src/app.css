@@ -1765,6 +1765,23 @@ main > section.hero {
   height: 100svh;
   padding: calc(var(--nav) + var(--hgap)) 0 var(--hpadb);
 }
+/* Phones and tablets: let each section take the height its content needs
+   instead of locking it to one screen. */
+@media (max-width: 1023px) {
+  main > section,
+  footer.closing,
+  main > section.hero {
+    height: auto;
+    min-height: 0;
+  }
+  main > section > .wrap,
+  footer.closing > .wrap {
+    height: auto;
+  }
+  .hero-text {
+    flex: none;
+  }
+}
 .hero-text {
   flex: 1 1 auto;
   min-height: 0;
@@ -2394,6 +2411,12 @@ footer.closing > .wrap { justify-content: flex-start; gap: clamp(20px, 3vh, 32px
   .contrib-radar-label { font-size: 9px; }
   .commit-board__foot { padding: 8px 12px; }
   .contrib-days { width: 20px; font-size: 9px; }
+  /* 54 columns leave too little room for every month label: show every other one. */
+  .contrib-month { font-size: 9px; }
+  .contrib-month:nth-child(even) { display: none; }
+}
+@media (max-width: 359px) {
+  .contrib-month:nth-child(4n + 3) { display: none; }
 }
 @media (min-width: 1024px) and (max-height: 820px) {
   .section-head { margin-bottom: 14px; gap: 6px; }
