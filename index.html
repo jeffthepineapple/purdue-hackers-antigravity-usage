@@ -10,9 +10,9 @@
   <meta property="og:type" content="website">
   <title>AGY usage | Purdue Hackers</title>
   <link rel="icon" href="https://www.purduehackers.com/glider.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=33">
+  <link rel="stylesheet" href="style.css?v=39">
   <script>try{var t=localStorage.getItem("ph-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}</script>
-  <script type="module" src="app.js?v=30"></script>
+  <script type="module" src="app.js?v=36"></script>
 </head>
 <body class="bg-background text-foreground">
   <div class="page-bg" aria-hidden="true"><div class="page-bg__grid"></div><div class="page-bg__pixels"></div></div>
@@ -47,6 +47,7 @@
           <a class="ph-nav-link" href="#leaderboard">Leaderboard</a>
           <a class="ph-nav-link" href="#activity">Activity</a>
           <a class="ph-nav-link" href="#contribute">Add usage</a>
+          <a class="ph-nav-link ph-nav-cta" href="https://tokens.phack.sh/">← tokens.phack.sh</a>
           <a class="ph-nav-link" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
 
@@ -76,7 +77,8 @@
         <a class="ph-navbar__menu-link" style="--i: 1" href="#leaderboard">Leaderboard</a>
         <a class="ph-navbar__menu-link" style="--i: 2" href="#activity">Activity</a>
         <a class="ph-navbar__menu-link" style="--i: 3" href="#contribute">Add usage</a>
-        <a class="ph-navbar__menu-link" style="--i: 4" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="ph-navbar__menu-link" style="--i: 4" href="https://tokens.phack.sh/">tokens.phack.sh</a>
+        <a class="ph-navbar__menu-link" style="--i: 5" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -297,18 +299,17 @@ python3 tokenpulse.py leaderboard --join</code></pre>
       </div>
     </section>
 
-    <section id="activity" class="relative isolate overflow-clip border-b border-border bg-ph-yellow text-ph-black" data-parallax>
-      <div class="parallax-layer section-grid section-grid--ink" style="--depth: 26px" aria-hidden="true"></div>
-      <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" class="parallax-layer pointer-events-none absolute top-16 right-8 -z-10 hidden w-36 select-none text-ph-black opacity-[0.08] md:block lg:right-16 lg:w-48" style="--depth: 44px" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="1" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
+    <section id="activity" class="relative isolate overflow-clip border-b border-border" data-parallax>
+      <svg viewBox="0 0 3 3" xmlns="http://www.w3.org/2000/svg" class="parallax-layer pointer-events-none absolute top-16 right-8 -z-10 hidden w-36 select-none text-foreground opacity-[0.07] md:block lg:right-16 lg:w-48" style="--depth: 44px" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="1" y="0" width="1" height="2" fill="currentColor"/><rect x="2" y="1" width="1" height="1" fill="currentColor"/><rect x="0" y="2" width="1" height="1" fill="currentColor"/></svg>
       <div class="relative z-10 mx-auto w-full max-w-[1280px] px-6 py-12 md:px-8 md:py-16">
         <div class="parallax-layer mb-6 flex flex-wrap items-end justify-between gap-6 md:mb-8" style="--depth: -16px">
           <div>
-            <h2 class="ph-headline text-4xl sm:text-5xl md:text-6xl">Daily activity<span class="text-ph-black">.</span></h2>
+            <h2 class="ph-headline text-4xl sm:text-5xl md:text-6xl">Daily activity<span class="text-ph-purple dark:text-ph-yellow">.</span></h2>
             <p class="mt-4 max-w-[540px] text-base leading-[1.5]">Tokens used each day across the community.</p>
           </div>
         </div>
 
-        <div class="parallax-layer relative border border-ph-black bg-background text-foreground" style="--depth: 14px">
+        <div class="parallax-layer relative border border-foreground bg-card text-card-foreground" style="--depth: 14px">
           <div class="border-b border-border px-5 py-4 md:px-7">
             <div class="flex items-center justify-between gap-3">
               <span class="font-mono text-xs font-semibold tracking-wide uppercase">Tokens per day</span>
@@ -343,7 +344,7 @@ python3 tokenpulse.py leaderboard --join</code></pre>
           <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
         </div>
 
-        <p class="mt-6 max-w-[80ch] text-sm leading-[1.5] text-ph-black">Days with no reported usage are hidden. New usage can arrive after the day ends.</p>
+        <p class="mt-6 max-w-[80ch] text-sm leading-[1.5]">Days with no reported usage are hidden. New usage can arrive after the day ends.</p>
       </div>
     </section>
 
@@ -412,6 +413,7 @@ python3 purdue-hackers-antigravity-usage/tokenpulse.py</code></pre>
         </div>
         <nav class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] uppercase" aria-label="Footer">
           <a class="ph-link inline-flex min-h-11 items-center md:min-h-0" href="https://github.com/jeffthepineapple/purdue-hackers-antigravity-usage" target="_blank" rel="noopener noreferrer">Source</a>
+          <a class="ph-link inline-flex min-h-11 items-center md:min-h-0" href="https://tokens.phack.sh/">tokens.phack.sh</a>
           <a class="ph-link inline-flex min-h-11 items-center md:min-h-0" href="https://www.purduehackers.com/" target="_blank" rel="noopener noreferrer">Purdue Hackers</a>
         </nav>
       </div>

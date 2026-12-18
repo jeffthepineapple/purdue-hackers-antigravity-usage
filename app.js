@@ -268,6 +268,26 @@ function cells(node, length, cell) {
   node.style.setProperty('--cells', String(Math.max(4, Math.round(length / cell))));
 }
 
+// Scroll pop: cards bounce in every time they enter the screen, so scrolling back up
+// replays the pop. Cards are observed once, even when data refreshes redraw them.
+const poppedCards = new WeakSet();
+let popObserver = null;
+function armCardPops() {
+  if (!('IntersectionObserver' in window)) return;
+  if (!popObserver) {
+    popObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('is-pop', entry.isIntersecting);
+      }
+    }, { threshold: 0.15 });
+  }
+  for (const card of document.querySelectorAll('.model-card, .fp-card')) {
+    if (poppedCards.has(card)) continue;
+    poppedCards.add(card);
+    popObserver.observe(card);
+  }
+}
+
 // Reveal work the first time the box is actually on screen. Bars that chomp while the
 // page is still loading, below the fold, are a show nobody is watching.
 function whenSeen(node, run, threshold = 0.2) {
@@ -294,7 +314,7 @@ if (pixelLayer) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   };
-  for (let i = 0; i < 14; i += 1) {
+  for (let i = 0; i < 16; i += 1) {
     const node = document.createElement('i');
     const size = Math.round(4 + rand() * 7);
     const base = rand();
@@ -303,8 +323,9 @@ if (pixelLayer) {
     node.style.top = `${(base * 100).toFixed(2)}%`;
     node.style.width = `${size}px`;
     node.style.height = `${size}px`;
-    node.style.setProperty('--o', (0.1 + rand() * 0.12).toFixed(2));
+    node.style.setProperty('--o', (0.08 + rand() * 0.1).toFixed(2));
     node.style.setProperty('--tw', `${(rand() * 6).toFixed(1)}s`);
+    node.style.setProperty('--dur', `${(7 + rand() * 6).toFixed(1)}s`);
     pixelLayer.append(node);
     bgPixels.push({ node, base, speed: 0.06 + rand() * 0.16 });
   }
@@ -539,6 +560,7 @@ function renderModels(models, total) {
     (index < 8 ? container : moreGrid).append(card);
   }
   if (models.length > 8) container.append(more);
+  armCardPops();
   // The first time the cards scroll into view they rise in, then their lit pixel
   // blocks climb one by one and each token total ticks up. Later refreshes only update
   // values, so the layout settles instead of replaying.
@@ -780,9 +802,10 @@ function renderFootprint(totals) {
     [pool[0], pool[1], '2.5 million L'],
     [countText(eq.carMiles), 'miles in a gas car', '400 g CO₂ a mile'],
     [countText(eq.balloons), 'party balloons of CO₂', '14 L each, 25 °C'],
-  ].map(([value, label, note]) => {
+  ].map(([value, label, note], index) => {
     const card = document.createElement('div');
     card.className = 'fp-card';
+    card.style.setProperty('--card-i', String(Math.min(index, 8)));
     const strong = document.createElement('strong');
     strong.textContent = value;
     const text = document.createElement('span');
@@ -793,6 +816,7 @@ function renderFootprint(totals) {
     return card;
   });
   el('fp-equiv').replaceChildren(...cards);
+  armCardPops();
 }
 
 function render(stats) {

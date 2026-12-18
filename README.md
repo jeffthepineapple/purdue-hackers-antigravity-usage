@@ -40,7 +40,7 @@ Project owners must also apply `supabase/leaderboard.sql` after the base schema.
 
 ## Live tracker
 
-`supabase/live.sql` adds the live tracker tables and the `submit_live` / `public_live` RPCs. Apply it after `supabase/schema.sql`. The main dashboard has no Live section for now; the live tracker appears only on the hidden `mock.html` page.
+`supabase/live.sql` adds the live tracker tables and the `submit_live` / `public_live` RPCs. Apply it after `supabase/schema.sql`. The main dashboard has no Live section for now.
 
 Run the bridge from the collector folder to send continuously:
 
@@ -49,8 +49,6 @@ python3 tokenpulse.py bridge
 ```
 
 The bridge reads the same selected usage as `send`, sends rows again only when they change, and posts cumulative totals every 10 seconds (`--interval` changes it, `--once` sends one update). Stop it with Ctrl+C. Running the bridge makes your username, current model, recent usage and cumulative totals public through `public_live()`.
-
-`mock.html` is a hidden, unlinked concept mock of the next homepage. It uses fictional data in `mock-live.js` and sends no network requests.
 
 ## Guarantees
 - **Antigravity files are read-only**: Tokenpulse saves your selections in its local config. It does not read credentials or upload the windows.

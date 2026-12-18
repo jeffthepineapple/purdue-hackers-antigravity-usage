@@ -9,8 +9,6 @@
 
 @source "../index.html";
 @source "../app.js";
-@source "../mock.html";
-@source "../mock-live.js";
 
 @layer base {
   html {
@@ -410,6 +408,24 @@
 .model-card:focus-visible .model-block.is-on {
   transform: translateY(-3px) scaleY(1.18);
 }
+/* Scroll pop: cards bounce in each time they scroll into view, in either direction. */
+@keyframes card-pop {
+  0% { opacity: 0; transform: translateY(22px) scale(0.9); }
+  55% { opacity: 1; transform: translateY(-5px) scale(1.035); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.model-card.is-pop,
+.fp-card.is-pop {
+  animation: card-pop 520ms var(--ease-out) backwards;
+  animation-delay: calc(var(--card-i, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .model-card.is-pop,
+  .fp-card.is-pop {
+    animation: none;
+  }
+}
+
 /* First reveal only: cards rise in, then each lit block climbs in chunky steps. */
 .model-card.card-enter {
   animation: row-enter 220ms var(--ease-out) backwards;
@@ -541,14 +557,29 @@ footer {
     linear-gradient(90deg, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
   background-size: 30px 30px;
   will-change: transform;
+  animation: bg-grid-drift 7s steps(30, jump-end) infinite;
+}
+@keyframes bg-grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 30px 30px; }
 }
 .bg-pixel {
   position: absolute;
   display: block;
   opacity: var(--o, 0.16);
-  animation: pixel-tick 8s steps(1, end) infinite;
-  animation-delay: var(--tw, 0s);
-  will-change: transform, opacity;
+  animation: pixel-tick 8s steps(1, end) infinite, pixel-float var(--dur, 9s) var(--ease-in-out) infinite alternate;
+  animation-delay: var(--tw, 0s), var(--tw, 0s);
+  will-change: transform, translate, opacity;
+}
+@keyframes pixel-float {
+  from { translate: 0 0; }
+  to { translate: 10px -20px; }
+}
+
+/* Back-to-hub button in the navbar. */
+.ph-nav-cta {
+  border: 1px solid currentColor;
+  padding: 0.25rem 0.65rem;
 }
 @keyframes pixel-tick {
   0%, 38%, 62%, 100% { opacity: var(--o, 0.16); }
